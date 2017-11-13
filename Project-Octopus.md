@@ -13,7 +13,8 @@ Docker-hub: "docker.io/cnastorage/hyperkube-amd64: v1.9.0-alpha"
 CNA storage team is working to fix kubeadm which will ease out K8S deployment with custom hyperkube image and VCP enabled from start. For now below manual steps are needed.
 
 # Steps to enable VCP (Project Octopus) on already deployed K8S cluster
-Assumptions: User has deployed k8s cluster using any (preferably using kubeadm) deployment method with above hyperkube image
+**Assumptions**
+User has deployed k8s cluster using any (preferably using kubeadm) deployment method with above hyperkube image
 
 **Step-1** Create VCP user and vSphere entities
 
@@ -55,24 +56,24 @@ Below is the sample configuration file
 ```
 
 ** Step-3 ** Update Master node component configs
- Add following flags to kubelet running on every node and to the controller-manager and API server pods manifest files.
+ Add following flags to kubelet running on master node, controller-manager and API server pods manifest files.
 
  --cloud-provider=vsphere
  --cloud-config=/etc/kubernetes/vsphere.conf
-
-  Restart master node components
+ 
   Reload kubelet systemd unit file using **systemctl daemon-reload**
-  Restart kubelet service using **systemctl restart kubelet.service**
+  Stop kubelet service using **systemctl stop kubelet.service**
+  Kill all the kubernetes system containers   
+  Start kubelet service using **systemctl start kubelet.service** 
 
 ** Step-4 ** Update kubelet service config file on worker nodes
-  Add following flags to kubelet running on every node and to the controller-manager and API server pods manifest files.
+  Add following flag to kubelet running on nodes
 
    --cloud-provider=vsphere
 
   Reload kubelet systemd unit file using **systemctl daemon-reload**
   Restart kubelet service using **systemctl restart kubelet.service**
 
-  Note: cloud provider config file is not needed on worker nodes, but worker node need to to aware about cloud provider. That is why only provider flag is added but not config file flag.
+  Note: cloud provider config file is not needed on worker nodes, but worker node needs to be aware of the cloudprovider. That is why only provider flag is added but not config file flag.
 
-
-**VCP with Project Octopus change should now be running**
+**VCP with Project Octopus changes should now be running**
