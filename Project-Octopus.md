@@ -55,7 +55,7 @@ Below is the sample configuration file
         public-network = "VM Network"
 ```
 
-** Step-3 ** Update Master node component configs
+**Step-3** Update Master node component configs
  Add following flags to kubelet running on master node, controller-manager and API server pods manifest files.
 
  --cloud-provider=vsphere
@@ -66,7 +66,7 @@ Below is the sample configuration file
   Kill all the kubernetes system containers   
   Start kubelet service using **systemctl start kubelet.service** 
 
-** Step-4 ** Update kubelet service config file on worker nodes
+**Step-4** Update kubelet service config file on worker nodes
   Add following flag to kubelet running on nodes
 
    --cloud-provider=vsphere
