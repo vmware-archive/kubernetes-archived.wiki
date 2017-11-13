@@ -41,7 +41,7 @@ Below is the sample configuration file
 [VirtualCenter "10.161.83.92"]
 [VirtualCenter "10.161.86.47"]
 
-[Workspace] # all the fileds are mandatory
+[Workspace]
         server = "10.161.83.92"
         datacenter = "vcqaDC"
         folder = "kubernetes"
