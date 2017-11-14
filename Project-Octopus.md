@@ -69,11 +69,11 @@ Below is the sample configuration file
 **Step-4** Update kubelet service config file on worker nodes
   Add following flag to kubelet running on nodes
 
-   --cloud-provider=vsphere
-
+  ``` --cloud-provider=vsphere```
+  ```
   Reload kubelet systemd unit file using **systemctl daemon-reload**
   Restart kubelet service using **systemctl restart kubelet.service**
-
+  ```
   Note: cloud provider config file is not needed on worker nodes, but worker node needs to be aware of the cloudprovider. That is why only provider flag is added but not config file flag.
 
 **VCP with Project Octopus changes should now be running**
